@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Commit</title>
+<meta name="description" content="Late Commit: coding live in Neovim and building tools for streaming code, on stream.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0a1a3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1a3f'/%3E%3Cpath d='M8 11l5 5-5 5' fill='none' stroke='%23ffd23f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15' y='19' width='9' height='2.8' rx='1.4' fill='%2343e0ff'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0a1a3f; --bg2:#13306e; --ink:#eaf2ff; --muted:#a9bde6; --gold:#ffd23f; --cyan:#43e0ff; --purple:#b26bff; --green:#5be37d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+    background:
+      radial-gradient(1200px 700px at 80% -10%, #2a56c9 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, #5a2bb8 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    min-height: 100vh; display: grid; place-items: center; padding: 6vh 20px;
+  }
+  /* paper/print grain so the blue is not flat */
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  main { position: relative; max-width: 720px; width: 100%; }
+  .sign { display: inline-block; font: 700 13px/1 ui-monospace, "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+    color: #1b1300; background: var(--gold); padding: 8px 12px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 4px 0 #b8901a; }
+  h1 { font-size: clamp(44px, 9vw, 88px); line-height: .95; margin: 22px 0 12px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p.lead { color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); margin: 0 0 30px; max-width: 34em; }
+  .rides { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  a.ride { display: block; text-decoration: none; color: var(--ink); background: rgba(10, 22, 60, .55); border: 2px solid rgba(255,255,255,.08);
+    border-left: 6px solid var(--c); border-radius: 14px; padding: 16px 18px; transition: transform .2s cubic-bezier(.2,.8,.2,1.2), border-color .2s; }
+  a.ride:hover, a.ride:focus-visible { transform: translateY(-3px); border-color: var(--c); outline: none; }
+  a.ride b { display: block; font-size: 19px; }
+  a.ride small { color: var(--muted); }
+  .tier { font: 700 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  footer { margin-top: 34px; color: var(--muted); font: 14px/1.4 ui-monospace, "JetBrains Mono", monospace; }
+  footer kbd { color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { a.ride { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="sign">Park under construction</span>
+  <h1>Late <span>Commit</span></h1>
+  <p class="lead">Coding live in Neovim, committing late, and building the tools that make streaming code fun. The full park opens soon; the first rides are already running.</p>
+  <div class="rides">
+    <a class="ride" style="--c:#ff5f5f" href="https://www.youtube.com/@late-commit" rel="noopener"><span class="tier">Live shows</span><b>YouTube</b><small>Streams and videos</small></a>
+    <a class="ride" style="--c:var(--cyan)" href="https://code.latecommit.com" rel="noopener"><span class="tier">Attraction №1</span><b>codeshow</b><small>Browse the code while I stream it</small></a>
+    <a class="ride" style="--c:var(--purple)" href="https://github.com/lcommit" rel="noopener"><span class="tier">Workshop</span><b>GitHub</b><small>Everything I've made public</small></a>
+  </div>
+  <footer>$ git commit -m "opening day" <kbd>▍</kbd></footer>
+</main>
+</body>
+</html>
