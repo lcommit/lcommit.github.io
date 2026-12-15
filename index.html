@@ -1,57 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-live="off">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Late Commit</title>
-<meta name="description" content="Late Commit: coding live in Neovim and building tools for streaming code, on stream.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#0a1a3f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1a3f'/%3E%3Cpath d='M8 11l5 5-5 5' fill='none' stroke='%23ffd23f' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15' y='19' width='9' height='2.8' rx='1.4' fill='%2343e0ff'/%3E%3C/svg%3E">
-<style>
-  :root { --bg:#0a1a3f; --bg2:#13306e; --ink:#eaf2ff; --muted:#a9bde6; --gold:#ffd23f; --cyan:#43e0ff; --purple:#b26bff; --green:#5be37d; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
-    background:
-      radial-gradient(1200px 700px at 80% -10%, #2a56c9 0%, transparent 60%),
-      radial-gradient(900px 600px at -10% 110%, #5a2bb8 0%, transparent 55%),
-      linear-gradient(180deg, var(--bg2), var(--bg));
-    min-height: 100vh; display: grid; place-items: center; padding: 6vh 20px;
-  }
-  /* paper/print grain so the blue is not flat */
-  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  main { position: relative; max-width: 720px; width: 100%; }
-  .sign { display: inline-block; font: 700 13px/1 ui-monospace, "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
-    color: #1b1300; background: var(--gold); padding: 8px 12px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 4px 0 #b8901a; }
-  h1 { font-size: clamp(44px, 9vw, 88px); line-height: .95; margin: 22px 0 12px; letter-spacing: -.02em; }
-  h1 span { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p.lead { color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); margin: 0 0 30px; max-width: 34em; }
-  .rides { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  a.ride { display: block; text-decoration: none; color: var(--ink); background: rgba(10, 22, 60, .55); border: 2px solid rgba(255,255,255,.08);
-    border-left: 6px solid var(--c); border-radius: 14px; padding: 16px 18px; transition: transform .2s cubic-bezier(.2,.8,.2,1.2), border-color .2s; }
-  a.ride:hover, a.ride:focus-visible { transform: translateY(-3px); border-color: var(--c); outline: none; }
-  a.ride b { display: block; font-size: 19px; }
-  a.ride small { color: var(--muted); }
-  .tier { font: 700 11px/1 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-  footer { margin-top: 34px; color: var(--muted); font: 14px/1.4 ui-monospace, "JetBrains Mono", monospace; }
-  footer kbd { color: var(--gold); }
-  @media (prefers-reduced-motion: reduce) { a.ride { transition: none; } }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1f5c" />
+  <title>Late Commit · a theme park of things built live on stream</title>
+  <meta name="description" content="Late Commit builds tools in Go and Neovim live on stream. Walk the park: codeshow, the live stage, the code written on every stream, and what is under construction next." />
+  <link rel="canonical" href="https://latecommit.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Late Commit" />
+  <meta property="og:title" content="Late Commit · the park of everything built live" />
+  <meta property="og:description" content="Tools in Go and Neovim, built live on stream. Walk the park." />
+  <meta property="og:url" content="https://latecommit.com/" />
+  <meta property="og:image" content="https://latecommit.com/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A small theme park on a floating island at night, with a roller coaster, stalls and lanterns." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/park/poster-1200.webp" as="image" type="image/webp" media="(max-width: 899px)" fetchpriority="high" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Late Commit","url":"https://latecommit.com/","sameAs":["https://www.youtube.com/@late-commit","https://github.com/lcommit","https://x.com/ALateCommit"]}</script>
+  <script type="module" crossorigin src="/assets/index-BLXqueBO.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CRc1caMz.css">
+  <link rel="stylesheet" crossorigin href="/assets/style-DBmm3n7i.css">
 </head>
-<body>
-<main>
-  <span class="sign">Park under construction</span>
-  <h1>Late <span>Commit</span></h1>
-  <p class="lead">Coding live in Neovim, committing late, and building the tools that make streaming code fun. The full park opens soon; the first rides are already running.</p>
-  <div class="rides">
-    <a class="ride" style="--c:#ff5f5f" href="https://www.youtube.com/@late-commit" rel="noopener"><span class="tier">Live shows</span><b>YouTube</b><small>Streams and videos</small></a>
-    <a class="ride" style="--c:var(--cyan)" href="https://code.latecommit.com" rel="noopener"><span class="tier">Attraction №1</span><b>codeshow</b><small>Browse the code while I stream it</small></a>
-    <a class="ride" style="--c:var(--purple)" href="https://github.com/lcommit" rel="noopener"><span class="tier">Workshop</span><b>GitHub</b><small>Everything I've made public</small></a>
+<body data-view="general">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="page">
+    <aside class="live-wrap" aria-label="On air" data-live-only>
+    <a class="live" id="live-banner" href="https://www.youtube.com/@late-commit/live" target="_blank" rel="noopener" data-live-only>
+      <span class="live__pill"><i aria-hidden="true"></i>On air</span>
+      <span class="live__t" id="live-title">Live now</span>
+      <span class="live__go">Join the stream</span>
+    </a>
+    </aside>
+    <header class="top">
+      <a class="mark" href="/" aria-label="Late Commit, home"><span class="mark__gem" aria-hidden="true"></span>Late Commit</a>
+      <nav class="vs" id="vs" aria-label="Choose your view"></nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://www.youtube.com/@late-commit" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/lcommit" target="_blank" rel="noopener">GitHub</a>
+        <a href="#reach-out" class="top__reach">Reach out</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="onair" id="on-air" aria-labelledby="onair-h" data-live-only>
+        <div class="onair__in">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>On air now</p>
+          <h2 id="onair-h"><span id="onair-title">Live now</span></h2>
+          <div class="cta">
+            <a class="btn btn--gold" id="onair-watch" href="https://www.youtube.com/@late-commit/live" target="_blank" rel="noopener">Watch the stream</a>
+            <a class="btn" id="onair-code" href="https://code.latecommit.com" target="_blank" rel="noopener" hidden>Read the code live</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="stage" id="stage3d">
+          <canvas id="park" aria-hidden="true"></canvas>
+          <div class="poster" id="poster" aria-hidden="true"></div>
+          <div class="labels" id="labels" role="group" aria-label="The lands of the park"></div>
+          <button class="btn enter3d" id="enter3d" type="button" hidden>Enter the park in 3D</button>
+        </div>
+        <div class="hero__copy">
+          <p class="kicker">Open late, every night</p>
+          <h1 id="hero-h">The park of everything I build <span>live</span>.</h1>
+          <p class="lede">Tools in Go and Neovim, built on stream. Pick a land to look closer. Every ride links to its code.</p>
+          <p class="note" data-only="hiring">Hiring? The projects come first, then the CV (coming soon) and how to reach out.</p>
+          <p class="note" data-only="subscriber">Subscribers: the stage and the latest streams come first.</p>
+          <p class="note lc-desk-only-hint" data-only="engineer">Engineers: the top-right corner has folded down. Pull it ↗ (or focus it and press Enter, or press <kbd>`</kbd>).</p>
+          <p class="note lc-desk-only-note" data-only="engineer">Terminal mode needs a desktop and a keyboard. There, the corner of this page peels back into a shell.</p>
+          <div class="cta">
+            <a class="btn btn--gold" href="https://code.latecommit.com" target="_blank" rel="noopener">Ride codeshow</a>
+            <a class="btn" href="#attractions">All attractions</a>
+          </div>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite" aria-label="Land details" hidden></aside>
+      </section>
+
+      <section class="sec sec--rides" id="attractions" aria-labelledby="r-h">
+        <h2 id="r-h">Attractions</h2>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="sec sec--stage" id="streams" aria-labelledby="s-h">
+        <div class="sec__row"><h2 id="s-h">Fresh from the stage</h2><a href="https://www.youtube.com/@late-commit" target="_blank" rel="noopener">The channel →</a></div>
+        <div id="vids-host"></div>
+      </section>
+
+      <section class="sec sec--code" id="code" aria-labelledby="k-h">
+        <div class="sec__row"><h2 id="k-h">Code from the streams</h2><a href="https://code.latecommit.com" target="_blank" rel="noopener">codeshow →</a></div>
+        <div id="code-host"></div>
+      </section>
+
+      <section class="sec sec--records" id="records" aria-labelledby="c-h">
+        <h2 id="c-h">Records Hall &amp; the Ink Room</h2>
+        <div class="duo">
+          <article class="soon"><span class="gem gem--kiosk" aria-hidden="true"></span><h3>CV</h3><p>Coming soon. Until then, the code is the record: <a href="https://github.com/lcommit" target="_blank" rel="noopener">github.com/lcommit</a>. For details, <a href="#reach-out">reach out</a>.</p></article>
+          <article class="soon"><span class="gem gem--kiosk" aria-hidden="true"></span><h3>Blog</h3><p>Notes from the streams, on a home-made blog engine. The ink is still drying.</p></article>
+        </div>
+      </section>
+
+      <section class="sec sec--reach" id="reach-out" aria-labelledby="ro-h">
+        <div class="reach">
+          <div>
+            <h2 id="ro-h">Reach out</h2>
+            <p>Questions, a role, a collaboration, or the details behind the name: this is the way in.</p>
+          </div>
+          <div class="reach__links" id="reach-links">
+            <a class="btn btn--gold" href="https://www.youtube.com/@late-commit" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn" href="https://github.com/lcommit" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://x.com/ALateCommit" target="_blank" rel="noopener">X</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <p><b>Late Commit</b> · built live, committed late · <a href="https://github.com/lcommit" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@late-commit" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/ALateCommit" target="_blank" rel="noopener">X</a> · <a href="https://code.latecommit.com" target="_blank" rel="noopener">codeshow</a></p>
+      <p class="foot__credit">3D park pieces by <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> (Coaster Kit and Fantasy Town Kit, CC0). Fonts: Bricolage Grotesque, Figtree, JetBrains Mono (SIL OFL).</p>
+    </footer>
+    <nav class="vs vs--dock" id="vs-dock" aria-label="Choose your view (dock)"></nav>
   </div>
-  <footer>$ git commit -m "opening day" <kbd>▍</kbd></footer>
-</main>
+  <noscript><style>.labels,.enter3d{display:none}</style></noscript>
 </body>
 </html>
